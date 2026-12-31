@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PKBM Darussalam - Pendaftaran Peserta Didik Baru</title>
+    <!-- Favicon Logo PKBM Darussalam -->
+    <link rel="icon" type="image/png" href="logo.png">
+    <style>
+        /* === RESET & VARIABEL WARNA === */
+        :root {
+            --primary: #0f5132;      /* Hijau Zamrud (selaras bingkai logo) */
+            --primary-dark: #0a3622;
+            --navy: #0b1f5c;         /* Biru Tua (selaras logo) */
+            --accent: #d97706;       /* Emas Hangat */
+            --accent-hover: #b45309;
+            --bg-light: #f4f7f5;
+            --text-dark: #1f2937;
+            --text-muted: #4b5563;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--text-dark);
+            background-color: var(--white);
+            line-height: 1.6;
+        }
+
+        /* === NAVBAR === */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--primary);
+        }
+
+        .logo-area img {
+            height: 52px;
+            width: 52px;
+            object-fit: contain;
+        }
+
+        .logo-text h1 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .logo-text span {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .btn-nav {
+            background-color: var(--accent);
+            color: var(--white) !important;
+            padding: 8px 18px;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .btn-nav:hover {
+            background-color: var(--accent-hover);
+        }
+
+        /* === HERO SECTION === */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--navy) 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 75px 20px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-logo {
+            width: 118px;
+            height: 118px;
+            object-fit: contain;
+            background: var(--white);
+            padding: 10px;
+            border-radius: 18px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 22px rgba(0,0,0,0.25);
+        }
+
+        .hero h2 {
+            font-size: 2.25rem;
+            margin-bottom: 16px;
+            line-height: 1.3;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--accent);
+            color: var(--white);
+            padding: 14px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transition: transform 0.2s, background 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        /* === SECTION UMUM === */
+        section {
+            padding: 65px 20px;
+        }
+
+        .section-bg {
+            background-color: var(--bg-light);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-title h2 {
+            color: var(--primary);
+            font-size: 1.9rem;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* === PROGRAM PAKET A, B, C === */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 30px 24px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--primary);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: #e6f4ea;
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* === KEUNGGULAN === */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            text-align: center;
+        }
+
+        .feature-item {
+            background: var(--white);
+            padding: 24px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+        }
+
+        .feature-item h4 {
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        /* === SLIDESHOW GALERI 10 FOTO === */
+        .slideshow-wrapper {
+            position: relative;
+            max-width: 850px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+            background: #000;
+        }
+
+        .slides-track {
+            display: flex;
+            transition: transform 0.6s ease-in-out;
+        }
+
+        .slide {
+            min-width: 100%;
+            position: relative;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .slide-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.75));
+            color: var(--white);
+            padding: 30px 20px 18px;
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        .slide-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(15, 81, 50, 0.8);
+            color: var(--white);
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: background 0.3s;
+            z-index: 10;
+        }
+
+        .slide-btn:hover {
+            background: var(--primary);
+        }
+
+        .prev-btn { left: 15px; }
+        .next-btn { right: 15px; }
+
+        .dots-container {
+            text-align: center;
+            margin-top: 16px;
+        }
+
+        .dot {
+            display: inline-block;
+            width: 11px;
+            height: 11px;
+            margin: 0 5px;
+            background-color: #cbd5e1;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .dot.active {
+            background-color: var(--primary);
+            transform: scale(1.25);
+        }
+
+        /* === FORM PENDAFTARAN === */
+        .form-card {
+            max-width: 680px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-dark);
+        }
+
+        /* === FOOTER === */
+        footer {
+            background-color: var(--primary-dark);
+            color: var(--white);
+            padding: 45px 20px 25px;
+            text-align: center;
+        }
+
+        .footer-logo {
+            width: 82px;
+            height: 82px;
+            object-fit: contain;
+            background: var(--white);
+            padding: 7px;
+            border-radius: 14px;
+            margin-bottom: 14px;
+        }
+
+        .footer-info {
+            max-width: 700px;
+            margin: 0 auto 20px;
+        }
+
+        .footer-info h3 {
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .footer-info p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+            margin-bottom: 6px;
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,0.15);
+            padding-top: 18px;
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            .slide img {
+                height: 280px;
+            }
+            .form-card {
+                padding: 24px 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo-area">
+                <img src="logo.png" alt="Logo PKBM Darussalam" onerror="this.style.display='none'">
+                <div class="logo-text">
+                    <h1>PKBM Darussalam</h1>
+                    <span>Pendidikan Kesetaraan Resmi</span>
+                </div>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="#program">Program</a></li>
+                    <li><a href="#galeri">Galeri Kegiatan</a></li>
+                    <li><a href="#kontak">Kontak</a></li>
+                    <li><a href="#daftar" class="btn-nav">Daftar Sekarang</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <img src="logo.png" alt="Logo PKBM Darussalam" class="hero-logo" onerror="this.style.display='none'">
+            <h2>Raih Ijazah Resmi & Masa Depan Cerah Bersama PKBM Darussalam</h2>
+            <p>Membuka pendaftaran peserta didik baru untuk Program Pendidikan Kesetaraan Paket A, Paket B, dan Paket C dengan sistem belajar yang fleksibel dan terakreditasi.</p>
+            <a href="#daftar" class="btn-primary">Isi Formulir Pendaftaran</a>
+        </div>
+    </section>
+
+    <!-- PROGRAM PENDIDIKAN -->
+    <section id="program">
+        <div class="container">
+            <div class="section-title">
+                <h2>Program Pendidikan Kesetaraan</h2>
+                <p>Pilih jenjang pendidikan yang sesuai dengan kebutuhan Anda untuk mendapatkan ijazah resmi yang diakui negara.</p>
+            </div>
+            <div class="grid-3">
+                <div class="card">
+                    <span class="badge">Setara SD / MI</span>
+                    <h3>Paket A</h3>
+                    <p>Program pendidikan dasar bagi warga belajar yang belum menyelesaikan jenjang Sekolah Dasar. Kurikulum mudah dipahami dengan pendampingan tutor berpengalaman.</p>
+                </div>
+                <div class="card">
+                    <span class="badge">Setara SMP / MTs</span>
+                    <h3>Paket B</h3>
+                    <p>Program pendidikan menengah pertama sebagai lanjutan dari SD/Paket A. Ijazah resmi dapat digunakan untuk melanjutkan ke SMA/SMK/Paket C atau melamar kerja.</p>
+                </div>
+                <div class="card">
+                    <span class="badge">Setara SMA / MA</span>
+                    <h3>Paket C</h3>
+                    <p>Program pendidikan menengah atas yang cocok bagi pekerja maupun usia sekolah. Ijazah resmi setara SMA dapat digunakan untuk kuliah maupun peningkatan karir.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KEUNGGULAN -->
+    <section class="section-bg">
+        <div class="container">
+            <div class="section-title">
+                <h2>Mengapa Memilih PKBM Darussalam?</h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <h4>Ijazah Resmi Negara</h4>
+                    <p>Diakui secara nasional untuk melanjutkan sekolah, kuliah, maupun bekerja.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>Jadwal Fleksibel</h4>
+                    <p>Waktu belajar menyesuaikan sehingga cocok bagi yang sudah bekerja atau berwirausaha.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>Tutor Berpengalaman</h4>
+                    <p>Didampingi oleh tenaga pendidik yang ramah, sabar, dan kompeten di bidangnya.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>Lingkungan Nyaman</h4>
+                    <p>Suasana belajar kekeluargaan yang mendukung semangat meraih prestasi.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERI KEGIATAN (10 FOTO SLIDESHOW OTOMATIS) -->
+    <section id="galeri">
+        <div class="container">
+            <div class="section-title">
+                <h2>Galeri Kegiatan</h2>
+                <p>Dokumentasi berbagai aktivitas belajar, ujian, dan kebersamaan warga belajar PKBM Darussalam.</p>
+            </div>
+
+            <div class="slideshow-wrapper" id="slideshow">
+                <div class="slides-track" id="slidesTrack">
+                    <div class="slide">
+                        <img src="13.png" alt="Kegiatan 1">
+                        <div class="slide-caption">Kegiatan 1 — Suasana Belajar Mengajar</div>
+                    </div>
+                    <div class="slide">
+                        <img src="14.png" alt="Kegiatan 2">
+                        <div class="slide-caption">Kegiatan 2 — Diskusi Kelompok Warga Belajar</div>
+                    </div>
+                    <div class="slide">
+                        <img src="15.png" alt="Kegiatan 3">
+                        <div class="slide-caption">Kegiatan 3 — Pelaksanaan Ujian Kesetaraan</div>
+                    </div>
+                    <div class="slide">
+                        <img src="16.png" alt="Kegiatan 4">
+                        <div class="slide-caption">Kegiatan 4 — Bimbingan Belajar Tutor</div>
+                    </div>
+                    <div class="slide">
+                        <img src="17.png" alt="Kegiatan 5">
+                        <div class="slide-caption">Kegiatan 5 — Kegiatan Literasi & Membaca</div>
+                    </div>
+                    <div class="slide">
+                        <img src="18.png" alt="Kegiatan 6">
+                        <div class="slide-caption">Kegiatan 6 — Pertemuan Wali & Warga Belajar</div>
+                    </div>
+                    <div class="slide">
+                        <img src="19.png" alt="Kegiatan 7">
+                        <div class="slide-caption">Kegiatan 7 — Praktik Keterampilan</div>
+                    </div>
+                    <div class="slide">
+                        <img src="20.png" alt="Kegiatan 8">
+                        <div class="slide-caption">Kegiatan 8 — Peringatan Hari Besar</div>
+                    </div>
+                    <div class="slide">
+                        <img src="21.png" alt="Kegiatan 9">
+                        <div class="slide-caption">Kegiatan 9 — Penyerahan Ijazah & Kelulusan</div>
+                    </div>
+                    <div class="slide">
+                        <img src="22.png" alt="Kegiatan 10">
+                        <div class="slide-caption">Kegiatan 10 — Kebersamaan Keluarga Besar PKBM Darussalam</div>
+                    </div>
+                </div>
+
+                <button class="slide-btn prev-btn" onclick="moveSlide(-1)" aria-label="Sebelumnya">&#10094;</button>
+                <button class="slide-btn next-btn" onclick="moveSlide(1)" aria-label="Berikutnya">&#10095;</button>
+            </div>
+
+            <div class="dots-container" id="dotsContainer"></div>
+        </div>
+    </section>
+
+    <!-- FORM PENDAFTARAN (OTOMATIS KE GMAIL) -->
+    <section id="daftar" class="section-bg">
+        <div class="container">
+            <div class="section-title">
+                <h2>Formulir Pendaftaran Online</h2>
+                <p>Lengkapi data di bawah ini dengan benar. Data pendaftaran akan langsung terkirim otomatis ke email resmi panitia PKBM Darussalam.</p>
+            </div>
+
+            <div class="form-card">
+                <form action="https://formsubmit.co/pkbmdarussalam2020@gmail.com" method="POST">
+                    <input type="hidden" name="_subject" value="Pendaftar Baru - Website PKBM Darussalam">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="_template" value="table">
+
+                    <div class="form-group">
+                        <label for="nama">Nama Lengkap Calon Peserta Didik *</label>
+                        <input type="text" id="nama" name="Nama Lengkap" placeholder="Masukkan nama lengkap sesuai KK/KTP" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="program-pilih">Program yang Dipilih *</label>
+                        <select id="program-pilih" name="Program Pilihan" required>
+                            <option value="">-- Pilih Program --</option>
+                            <option value="Paket A (Setara SD)">Paket A (Setara SD)</option>
+                            <option value="Paket B (Setara SMP)">Paket B (Setara SMP)</option>
+                            <option value="Paket C (Setara SMA)">Paket C (Setara SMA)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ttl">Tempat, Tanggal Lahir *</label>
+                        <input type="text" id="ttl" name="Tempat Tanggal Lahir" placeholder="Contoh: Bandung, 15 Mei 2005" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telepon">Nomor HP / Telepon Aktif *</label>
+                        <input type="tel" id="telepon" name="Nomor HP" placeholder="Contoh: 0812xxxxxxxx" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email-pendaftar">Alamat Email (Opsional)</label>
+                        <input type="email" id="email-pendaftar" name="Email Pendaftar" placeholder="emailanda@gmail.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="alamat">Alamat Lengkap *</label>
+                        <textarea id="alamat" name="Alamat Lengkap" rows="3" placeholder="Tuliskan Kampung/Jalan, RT/RW, Desa, Kecamatan" required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Kirim Pendaftaran Sekarang</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- KONTAK & FOOTER -->
+    <footer id="kontak">
+        <div class="footer-info">
+            <img src="logo.png" alt="Logo PKBM Darussalam" class="footer-logo" onerror="this.style.display='none'">
+            <h3>PKBM Darussalam</h3>
+            <p>Kp. Bojong Menje, Cangkuang, Kec. Rancaekek, Kabupaten Bandung, Jawa Barat 40394</p>
+            <p>Email: pkbmdarussalm2020@gmail.com</p>
+        </div>
+        <div class="copyright">
+            &copy; 2026 PKBM Darussalam. Hak Cipta Dilindungi.
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT SLIDESHOW OTOMATIS -->
+    <script>
+        const track = document.getElementById('slidesTrack');
+        const slides = document.querySelectorAll('.slide');
+        const dotsContainer = document.getElementById('dotsContainer');
+        const slideshowWrapper = document.getElementById('slideshow');
+
+        let currentIndex = 0;
+        const totalSlides = slides.length;
+        let autoSlideInterval;
+
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('span');
+            dot.classList.add('dot');
+            if (i === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => goToSlide(i));
+            dotsContainer.appendChild(dot);
+        }
+
+        const dots = document.querySelectorAll('.dot');
+
+        function updateSlidePosition() {
+            track.style.transform = `translateX(-${currentIndex * 100}%)`;
+            dots.forEach((dot, idx) => {
+                dot.classList.toggle('active', idx === currentIndex);
+            });
+        }
+
+        function moveSlide(step) {
+            currentIndex = (currentIndex + step + totalSlides) % totalSlides;
+            updateSlidePosition();
+        }
+
+        function goToSlide(index) {
+            currentIndex = index;
+            updateSlidePosition();
+        }
+
+        function startAutoSlide() {
+            autoSlideInterval = setInterval(() => {
+                moveSlide(1);
+            }, 3500);
+        }
+
+        function stopAutoSlide() {
+            clearInterval(autoSlideInterval);
+        }
+
+        slideshowWrapper.addEventListener('mouseenter', stopAutoSlide);
+        slideshowWrapper.addEventListener('mouseleave', startAutoSlide);
+
+        startAutoSlide();
+    </script>
+</body>
+</html>
